@@ -9,6 +9,8 @@ Este projeto é o **TCC (Trabalho de Conclusão de Curso)** de
 (Escola Estadual Parque dos Servidores, conclusão em 2026).
 
 > **Sua voz constrói uma escola melhor.**
+>
+> **▶ Demonstração online:** https://kauaserv1d.github.io/voz-ativa/ (modo demonstração, sem servidor — cadastre-se e teste no navegador)
 
 ## Funcionalidades
 
