@@ -49,13 +49,16 @@ const Api={
   online:null,
   async call(path,opts={}){
     const r=await fetch('api/'+path,{headers:{'Content-Type':'application/json'},credentials:'same-origin',...opts});
-    const data=await r.json().catch(()=>({}));
+    const data=await r.json().catch(()=>null);
+    /* Sem servidor PHP (ex.: GitHub Pages), o arquivo .php é servido como
+       texto comum e a resposta não é JSON: trata como modo demonstração. */
+    if(!data)throw new Error('Sem servidor PHP');
     if(!r.ok)throw new Error(data.error||'Erro no servidor.');
     return data;
   },
   async detect(){
     if(this.online!==null)return this.online;
-    try{await this.call('me.php');this.online=true}catch(e){this.online=!/Failed to fetch|NetworkError|404|Unexpected/.test(e.message)&&e.message!=='Erro no servidor.'}
+    try{await this.call('me.php');this.online=true}catch(e){this.online=!/Failed to fetch|NetworkError|404|Unexpected|Sem servidor PHP/.test(e.message)&&e.message!=='Erro no servidor.'}
     return this.online;
   }
 };
